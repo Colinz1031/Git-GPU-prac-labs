@@ -1,0 +1,87 @@
+{
+  "name": "integrated-lab-workbench",
+  "version": "1.0.0",
+  "builtAt": "2026-12-02T06:07:58.689Z",
+  "files": [
+    {
+      "path": "启动综合Lab练习站.bat",
+      "bytes": 3245,
+      "sha256": "5525fb47e4d10f71d6bc6fd878bc8ef3f67c61a6d3909fe39b06bc535fa89063"
+    },
+    {
+      "path": "lab-standalone.html",
+      "bytes": 639013,
+      "sha256": "3ca4043051bac2c14f42be32489d3f21c909a96ce795cab53d047bfc4450ebcc"
+    },
+    {
+      "path": "site/index.html",
+      "bytes": 16441,
+      "sha256": "45b646588c6706a47aede7337637ebb570641117d4dac9251c848533033017e0"
+    },
+    {
+      "path": "site/js/app.js",
+      "bytes": 17036,
+      "sha256": "f6b7078f29bc92ecce72e767e1be3b1a0e74e7bb44ef7ba1c66f69dc09532057"
+    },
+    {
+      "path": "site/js/git/git-engine.js",
+      "bytes": 126922,
+      "sha256": "f7a60498304cb54ed69ffaff308d790f01169df21db164c0bf29f707a8433d82"
+    },
+    {
+      "path": "site/js/git/git-graph.js",
+      "bytes": 24367,
+      "sha256": "77d39b907e5e4df0b3ada48eb901de2fde2f6346be42f1b78d4419a76892eea8"
+    },
+    {
+      "path": "site/js/git/git-lab-ui.js",
+      "bytes": 79357,
+      "sha256": "ee9078c3a1816950e2ae431e06060db885222ca88a5de8764a494b9b1710d9f9"
+    },
+    {
+      "path": "site/js/git/git-missions.js",
+      "bytes": 39284,
+      "sha256": "c005d3d5c88301e809f258f1bdbc4d275c06767c034d0eb74f1045cee113678d"
+    },
+    {
+      "path": "site/js/gpu/gpu-charts.js",
+      "bytes": 30325,
+      "sha256": "ba95e715bbfc39da64bb7914181ede5c7bf5bc19d15a36e5c1cf29ca82c1def2"
+    },
+    {
+      "path": "site/js/gpu/gpu-engine.js",
+      "bytes": 67127,
+      "sha256": "6400a7c6fddd5d034b77e66460b918178b3c0a57d6c80476ff64dfc96f3e697d"
+    },
+    {
+      "path": "site/js/gpu/gpu-lab-ui.js",
+      "bytes": 83070,
+      "sha256": "9c0767f2d1158bf82b8a969f3e027d440c5166dc67be7ecb94380f17b01222c7"
+    },
+    {
+      "path": "site/js/gpu/gpu-missions.js",
+      "bytes": 28166,
+      "sha256": "9646cbaf8618414b37ea2ac787aba94c2dbd71a21c29ce6f16b149a5379158cb"
+    },
+    {
+      "path": "site/js/shared/terminal-ui.js",
+      "bytes": 19384,
+      "sha256": "2e3cb5c446b66a5f9aa0217d010bc88cb150fbb007c65d906de5a49271df7171"
+    },
+    {
+      "path": "site/styles/git-lab.css",
+      "bytes": 42318,
+      "sha256": "cf5d1d2d20c081a14d9c1d68dfd944b66d44f1265bd73634ba376934bca73615"
+    },
+    {
+      "path": "site/styles/gpu-lab.css",
+      "bytes": 33493,
+      "sha256": "10cdf2e8d39f2b84f4a1efde0d92e56dcba564308a7fa68ee96a029d7d09f264"
+    },
+    {
+      "path": "site/styles/main.css",
+      "bytes": 27641,
+      "sha256": "15a778c758bbbbd94ac4bc4b7dc3aee70b5c1dcbeeba1043f033899927b94a12"
+    }
+  ]
+}

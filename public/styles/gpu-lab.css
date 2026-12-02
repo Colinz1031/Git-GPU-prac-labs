@@ -1,0 +1,1714 @@
+/* ==========================================================================
+   GPU Training Program Simulator Workbench Styles
+   Scoped under .gpu-lab-* using shared tokens from main.css
+   ========================================================================== */
+
+.gpu-lab-shell {
+  --gpu-nv: #76b900;
+  --gpu-nv-bright: #91d914;
+  --gpu-nv-soft: rgba(118, 185, 0, 0.14);
+  --gpu-nv-border: rgba(118, 185, 0, 0.42);
+  --gpu-cuda: var(--cyan, #06b6d4);
+  --gpu-cuda-soft: rgba(6, 182, 212, 0.14);
+  --gpu-bg: var(--bg, #0b0f17);
+  --gpu-surface: var(--surface, #111827);
+  --gpu-surface-2: var(--surface-2, #161e2e);
+  --gpu-border: var(--border, #243047);
+  --gpu-text: var(--text, #e2e8f0);
+  --gpu-muted: var(--text-muted, #94a3b8);
+  --gpu-mono: var(--font-mono, 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace);
+
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  background: var(--gpu-bg);
+  color: var(--gpu-text);
+  overflow: hidden;
+}
+
+/* ---------- Top Action Bar ---------- */
+.gpu-lab-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, rgba(22, 30, 46, 0.96), rgba(17, 24, 39, 0.96));
+  border-bottom: 1px solid var(--gpu-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.gpu-lab-topbar-left,
+.gpu-lab-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gpu-lab-node-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(11, 15, 23, 0.7);
+  border: 1px solid var(--gpu-border);
+  font-family: var(--gpu-mono);
+  font-size: 12px;
+  color: var(--gpu-text);
+}
+
+.gpu-lab-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gpu-nv);
+  box-shadow: 0 0 8px var(--gpu-nv);
+}
+
+.gpu-lab-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--gpu-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--gpu-border);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-status-pill .gpu-lab-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gpu-lab-status-pill.is-running {
+  background: var(--gpu-nv-soft);
+  border-color: var(--gpu-nv-border);
+  color: var(--gpu-nv-bright);
+}
+
+.gpu-lab-status-pill.is-running .gpu-lab-status-dot {
+  animation: gpuLabPulse 1.2s ease-in-out infinite;
+}
+
+.gpu-lab-status-pill.is-paused {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.gpu-lab-status-pill.is-completed {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #4ade80;
+}
+
+.gpu-lab-status-pill.is-oom,
+.gpu-lab-status-pill.is-nan,
+.gpu-lab-status-pill.is-error {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f87171;
+}
+
+@keyframes gpuLabPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.gpu-lab-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(11, 15, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--gpu-mono);
+  font-size: 12px;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-counter strong {
+  color: var(--gpu-text);
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.gpu-lab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--gpu-border);
+  background: var(--gpu-surface-2);
+  color: var(--gpu-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.gpu-lab-btn:hover:not(:disabled) {
+  background: #1e293b;
+  border-color: #384a6b;
+}
+
+.gpu-lab-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.gpu-lab-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.gpu-lab-btn-primary {
+  background: linear-gradient(180deg, #84cc16, #65a30d);
+  border-color: #84cc16;
+  color: #091103;
+  box-shadow: 0 0 14px rgba(118, 185, 0, 0.25);
+}
+
+.gpu-lab-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #95e01f, #76b900);
+  border-color: #a3e635;
+}
+
+.gpu-lab-btn-danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: #fca5a5;
+}
+
+.gpu-lab-btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: rgba(239, 68, 68, 0.65);
+}
+
+.gpu-lab-btn-accent {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: rgba(6, 182, 212, 0.45);
+  color: #67e8f9;
+}
+
+.gpu-lab-btn-accent:hover:not(:disabled) {
+  background: rgba(6, 182, 212, 0.25);
+  border-color: rgba(6, 182, 212, 0.7);
+}
+
+.gpu-lab-btn-sm {
+  padding: 4px 8px;
+  font-size: 11.5px;
+}
+
+/* Speed segmented control */
+.gpu-lab-speed-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(11, 15, 23, 0.75);
+  border: 1px solid var(--gpu-border);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.gpu-lab-speed-btn {
+  border: none;
+  background: transparent;
+  color: var(--gpu-muted);
+  font-family: var(--gpu-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.gpu-lab-speed-btn:hover {
+  color: var(--gpu-text);
+}
+
+.gpu-lab-speed-btn.is-active {
+  background: var(--gpu-nv-soft);
+  color: var(--gpu-nv-bright);
+  box-shadow: inset 0 0 0 1px var(--gpu-nv-border);
+}
+
+/* Fault Injection Dropdown */
+.gpu-lab-fault-wrap {
+  position: relative;
+}
+
+.gpu-lab-fault-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 245px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  z-index: 60;
+}
+
+.gpu-lab-fault-menu[hidden] {
+  display: none;
+}
+
+.gpu-lab-fault-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gpu-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.gpu-lab-fault-item:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.gpu-lab-fault-item strong {
+  font-size: 12px;
+  color: #fca5a5;
+}
+
+.gpu-lab-fault-item span {
+  font-size: 11px;
+  color: var(--gpu-muted);
+  line-height: 1.35;
+}
+
+/* ---------- Main Split Layout ---------- */
+.gpu-lab-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 344px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* ---------- Left Sidebar (Missions + Cluster Config) ---------- */
+.gpu-lab-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--gpu-surface);
+  border-right: 1px solid var(--gpu-border);
+  overflow: hidden;
+}
+
+.gpu-lab-rail-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 8px 10px;
+  gap: 6px;
+  border-bottom: 1px solid var(--gpu-border);
+  background: rgba(11, 15, 23, 0.45);
+  flex-shrink: 0;
+}
+
+.gpu-lab-rail-tab {
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gpu-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.gpu-lab-rail-tab:hover {
+  color: var(--gpu-text);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.gpu-lab-rail-tab.is-active {
+  background: var(--gpu-surface-2);
+  border-color: var(--gpu-nv-border);
+  color: var(--gpu-nv-bright);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.gpu-lab-sidebar-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 16px;
+}
+
+/* Missions List & Active Mission Card */
+.gpu-lab-mission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.gpu-lab-mission-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--gpu-border);
+  background: rgba(11, 15, 23, 0.5);
+  color: var(--gpu-text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.gpu-lab-mission-item:hover {
+  border-color: #3b4d6e;
+  background: var(--gpu-surface-2);
+}
+
+.gpu-lab-mission-item.is-active {
+  border-color: var(--gpu-nv);
+  background: linear-gradient(135deg, rgba(118, 185, 0, 0.14), rgba(22, 30, 46, 0.9));
+}
+
+.gpu-lab-mission-item.is-done .gpu-lab-mission-idx {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #4ade80;
+}
+
+.gpu-lab-mission-idx {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--gpu-border);
+  background: var(--gpu-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--gpu-mono);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-mission-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gpu-lab-mission-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gpu-lab-mission-sub {
+  font-size: 11px;
+  color: var(--gpu-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gpu-lab-mission-tag {
+  font-family: var(--gpu-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--gpu-muted);
+  flex-shrink: 0;
+}
+
+.gpu-lab-mission-detail {
+  background: var(--gpu-surface-2);
+  border: 1px solid var(--gpu-border);
+  border-radius: 9px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gpu-lab-mission-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gpu-lab-mission-detail-head h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gpu-text);
+  line-height: 1.35;
+}
+
+.gpu-lab-mission-symptom {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #cbd5e1;
+  background: rgba(11, 15, 23, 0.55);
+  border-left: 3px solid var(--gpu-cuda);
+  padding: 8px 10px;
+  border-radius: 0 6px 6px 0;
+}
+
+.gpu-lab-obj-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gpu-lab-obj-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(11, 15, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
+.gpu-lab-obj-item.is-passed {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #bbf7d0;
+}
+
+.gpu-lab-obj-check {
+  font-family: var(--gpu-mono);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-obj-item.is-passed .gpu-lab-obj-check {
+  color: #4ade80;
+}
+
+.gpu-lab-hints {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 6px;
+  background: rgba(11, 15, 23, 0.45);
+  overflow: hidden;
+}
+
+.gpu-lab-hints summary {
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fbbf24;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gpu-lab-hints ul {
+  margin: 0;
+  padding: 4px 12px 10px 24px;
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gpu-lab-mission-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Hardware & Hyperparameter Control Panel ---------- */
+.gpu-lab-config-mini-vram {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: rgba(17, 24, 39, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--gpu-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.gpu-lab-config-mini-vram.is-oom {
+  border-color: rgba(239, 68, 68, 0.65);
+  background: rgba(45, 14, 19, 0.94);
+}
+
+.gpu-lab-mini-vram-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-family: var(--gpu-mono);
+  margin-bottom: 5px;
+}
+
+.gpu-lab-mini-vram-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #0b0f17;
+  overflow: hidden;
+}
+
+.gpu-lab-mini-vram-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, var(--gpu-nv));
+  transition: width 0.2s ease;
+}
+
+.gpu-lab-config-mini-vram.is-oom .gpu-lab-mini-vram-fill {
+  background: #ef4444;
+}
+
+.gpu-lab-cfg-group {
+  background: rgba(11, 15, 23, 0.45);
+  border: 1px solid var(--gpu-border);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gpu-lab-cfg-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gpu-cuda);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gpu-lab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gpu-lab-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.gpu-lab-field-val {
+  font-family: var(--gpu-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gpu-nv-bright);
+}
+
+.gpu-lab-select,
+.gpu-lab-input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--gpu-border);
+  background: #0b0f17;
+  color: var(--gpu-text);
+  font-size: 12px;
+  font-family: var(--gpu-mono);
+  outline: none;
+}
+
+.gpu-lab-select:focus,
+.gpu-lab-input:focus {
+  border-color: var(--gpu-cuda);
+}
+
+.gpu-lab-range {
+  width: 100%;
+  accent-color: var(--gpu-nv);
+  cursor: pointer;
+}
+
+.gpu-lab-pill-group {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+}
+
+.gpu-lab-pill-opt {
+  padding: 5px 4px;
+  border-radius: 5px;
+  border: 1px solid var(--gpu-border);
+  background: #0b0f17;
+  color: var(--gpu-muted);
+  font-family: var(--gpu-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.gpu-lab-pill-opt:hover {
+  color: var(--gpu-text);
+  border-color: #3d5276;
+}
+
+.gpu-lab-pill-opt.is-active {
+  background: var(--gpu-nv-soft);
+  border-color: var(--gpu-nv);
+  color: var(--gpu-nv-bright);
+}
+
+.gpu-lab-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 3px 0;
+}
+
+.gpu-lab-toggle-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gpu-nv);
+  cursor: pointer;
+}
+
+.gpu-lab-eff-batch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  font-size: 11.5px;
+  font-family: var(--gpu-mono);
+  color: #a5f3fc;
+}
+
+.gpu-lab-eff-batch strong {
+  color: #fff;
+  font-size: 12.5px;
+}
+
+/* ---------- Right Stage: Center Workspace + Bottom Terminal ---------- */
+.gpu-lab-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gpu-lab-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gpu-lab-center-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--gpu-surface);
+  border-bottom: 1px solid var(--gpu-border);
+  flex-shrink: 0;
+}
+
+.gpu-lab-center-tab-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.gpu-lab-center-tab {
+  position: relative;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--gpu-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.gpu-lab-center-tab:hover {
+  color: var(--gpu-text);
+}
+
+.gpu-lab-center-tab.is-active {
+  color: var(--gpu-nv-bright);
+}
+
+.gpu-lab-center-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--gpu-nv);
+}
+
+.gpu-lab-center-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--gpu-mono);
+  font-size: 11px;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-center-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px 16px;
+}
+
+.gpu-lab-center-pane[hidden] {
+  display: none;
+}
+
+/* ---------- Diagnostic Banner (OOM / NaN / Mission Complete) ---------- */
+.gpu-lab-alert-banner {
+  border-radius: 9px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--gpu-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gpu-lab-alert-banner.is-error {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.34), rgba(30, 15, 22, 0.85));
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+.gpu-lab-alert-banner.is-success {
+  background: linear-gradient(135deg, rgba(20, 83, 45, 0.38), rgba(15, 28, 22, 0.88));
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.gpu-lab-alert-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gpu-lab-alert-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fecaca;
+}
+
+.gpu-lab-alert-banner.is-success .gpu-lab-alert-title {
+  color: #86efac;
+}
+
+.gpu-lab-alert-msg {
+  font-family: var(--gpu-mono);
+  font-size: 11.8px;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.gpu-lab-alert-tips {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: #fde68a;
+  line-height: 1.5;
+}
+
+/* ---------- Live GPU Cluster Cards ---------- */
+.gpu-lab-gpu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gpu-lab-gpu-card {
+  background: var(--gpu-surface);
+  border: 1px solid var(--gpu-border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.2s ease;
+}
+
+.gpu-lab-gpu-card.is-active {
+  border-color: rgba(118, 185, 0, 0.45);
+}
+
+.gpu-lab-gpu-card.is-hot {
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+.gpu-lab-gpu-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gpu-lab-gpu-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gpu-text);
+  min-width: 0;
+}
+
+.gpu-lab-gpu-idx {
+  font-family: var(--gpu-mono);
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--gpu-nv-soft);
+  color: var(--gpu-nv-bright);
+  border: 1px solid var(--gpu-nv-border);
+}
+
+.gpu-lab-pstate {
+  font-family: var(--gpu-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-pstate.is-p0 {
+  background: rgba(118, 185, 0, 0.16);
+  color: var(--gpu-nv-bright);
+}
+
+.gpu-lab-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gpu-lab-meter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-family: var(--gpu-mono);
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-meter-row strong {
+  color: var(--gpu-text);
+}
+
+.gpu-lab-meter-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #0b0f17;
+  overflow: hidden;
+}
+
+.gpu-lab-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.gpu-lab-meter-fill.is-util {
+  background: linear-gradient(90deg, #65a30d, #84cc16);
+}
+
+.gpu-lab-meter-fill.is-util-low {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.gpu-lab-meter-fill.is-vram {
+  background: linear-gradient(90deg, #0284c7, #06b6d4);
+}
+
+.gpu-lab-meter-fill.is-oom {
+  background: #ef4444;
+}
+
+.gpu-lab-gpu-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  font-family: var(--gpu-mono);
+  font-size: 11px;
+}
+
+.gpu-lab-gpu-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.gpu-lab-gpu-stat span {
+  font-size: 10px;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-gpu-stat strong {
+  color: var(--gpu-text);
+}
+
+.gpu-lab-gpu-stat strong.is-warm {
+  color: #fbbf24;
+}
+
+.gpu-lab-gpu-stat strong.is-hot {
+  color: #f87171;
+}
+
+/* ---------- Diagnostics Row (VRAM Breakdown + Step Profiler) ---------- */
+.gpu-lab-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gpu-lab-vram-panel,
+.gpu-lab-prof-panel {
+  background: var(--gpu-surface);
+  border: 1px solid var(--gpu-border);
+  border-radius: 9px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.gpu-lab-vram-panel.is-oom {
+  border-color: rgba(239, 68, 68, 0.65);
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25);
+}
+
+.gpu-lab-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gpu-lab-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gpu-text);
+}
+
+.gpu-lab-panel-icon {
+  font-family: var(--gpu-mono);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--gpu-nv-soft);
+  color: var(--gpu-nv-bright);
+  border: 1px solid var(--gpu-nv-border);
+}
+
+.gpu-lab-panel-icon.is-cyan {
+  background: var(--gpu-cuda-soft);
+  color: #67e8f9;
+  border-color: rgba(6, 182, 212, 0.45);
+}
+
+.gpu-lab-vram-badge {
+  font-family: var(--gpu-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.gpu-lab-vram-badge.is-ok {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+}
+
+.gpu-lab-vram-badge.is-tight {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.gpu-lab-vram-badge.is-oom {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+}
+
+.gpu-lab-vram-bar-wrap {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.gpu-lab-vram-svg,
+.gpu-lab-prof-svg {
+  display: block;
+  overflow: visible;
+}
+
+.gpu-lab-vram-limit-tag {
+  position: absolute;
+  top: 31px;
+  transform: translateX(-50%);
+  font-family: var(--gpu-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #f87171;
+  white-space: nowrap;
+}
+
+.gpu-lab-vram-legend,
+.gpu-lab-prof-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 5px 10px;
+  margin-top: 4px;
+}
+
+.gpu-lab-vram-item,
+.gpu-lab-prof-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.2px;
+}
+
+.gpu-lab-vram-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.gpu-lab-vram-name {
+  color: var(--gpu-muted);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gpu-lab-vram-val {
+  font-family: var(--gpu-mono);
+  color: var(--gpu-text);
+  font-weight: 600;
+}
+
+.gpu-lab-vram-pct {
+  font-family: var(--gpu-mono);
+  color: var(--gpu-muted);
+  font-size: 10.5px;
+  min-width: 36px;
+  text-align: right;
+}
+
+.gpu-lab-vram-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 11.5px;
+  font-family: var(--gpu-mono);
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-vram-meta strong {
+  color: var(--gpu-text);
+}
+
+.gpu-lab-vram-meta .text-danger,
+.gpu-lab-vram-meta .text-danger strong {
+  color: #f87171;
+}
+
+/* Profiler specific */
+.gpu-lab-bottleneck-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.gpu-lab-bottleneck-badge.is-healthy {
+  background: var(--gpu-nv-soft);
+  border-color: var(--gpu-nv-border);
+  color: var(--gpu-nv-bright);
+}
+
+.gpu-lab-bottleneck-badge.is-warn {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+}
+
+.gpu-lab-bottleneck-badge.is-comm {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #d8b4fe;
+}
+
+.gpu-lab-bottleneck-badge.is-mem {
+  background: rgba(6, 182, 212, 0.18);
+  border-color: rgba(6, 182, 212, 0.5);
+  color: #67e8f9;
+}
+
+.gpu-lab-prof-ruler {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--gpu-mono);
+  font-size: 10px;
+  color: #64748b;
+  margin-bottom: -4px;
+}
+
+.gpu-lab-prof-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.gpu-lab-kpi {
+  background: rgba(11, 15, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 6px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.gpu-lab-kpi-label {
+  font-size: 10px;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-kpi-val {
+  font-family: var(--gpu-mono);
+  font-size: 13px;
+  color: var(--gpu-text);
+}
+
+.gpu-lab-kpi-val small {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-kpi.is-good .gpu-lab-kpi-val { color: var(--gpu-nv-bright); }
+.gpu-lab-kpi.is-mid .gpu-lab-kpi-val { color: #fbbf24; }
+.gpu-lab-kpi.is-bad .gpu-lab-kpi-val { color: #f87171; }
+
+.gpu-lab-prof-hint {
+  font-size: 11.2px;
+  color: var(--gpu-muted);
+  line-height: 1.4;
+}
+
+/* ---------- 2x2 Real-Time Telemetry Charts Grid ---------- */
+.gpu-lab-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gpu-lab-chart-card {
+  background: var(--gpu-surface);
+  border: 1px solid var(--gpu-border);
+  border-radius: 9px;
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gpu-lab-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gpu-lab-chart-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gpu-text);
+}
+
+.gpu-lab-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gpu-lab-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--gpu-muted);
+}
+
+.gpu-lab-chart-legend-item.is-nan .gpu-lab-chart-legend-val {
+  color: #f87171;
+}
+
+.gpu-lab-chart-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gpu-lab-chart-legend-val {
+  font-family: var(--gpu-mono);
+  color: var(--gpu-text);
+}
+
+.gpu-lab-chart-body {
+  position: relative;
+  width: 100%;
+}
+
+.gpu-lab-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gpu-lab-chart-tooltip {
+  position: absolute;
+  top: 10px;
+  min-width: 130px;
+  background: rgba(11, 15, 23, 0.94);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 6px 8px;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  font-size: 11px;
+}
+
+.gpu-lab-tt-head {
+  font-family: var(--gpu-mono);
+  color: var(--gpu-muted);
+  margin-bottom: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.gpu-lab-tt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: #cbd5e1;
+}
+
+.gpu-lab-tt-row strong {
+  margin-left: auto;
+  font-family: var(--gpu-mono);
+  color: #fff;
+}
+
+.gpu-lab-tt-row.is-nan strong {
+  color: #f87171;
+}
+
+/* ---------- Tab 2: nvidia-smi Live Console ---------- */
+.gpu-lab-smi-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gpu-lab-smi-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gpu-lab-smi-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--gpu-mono);
+  font-size: 12px;
+  color: var(--gpu-nv-bright);
+}
+
+.gpu-lab-smi-screen {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: #060a0e;
+  border: 1px solid rgba(118, 185, 0, 0.35);
+  box-shadow: inset 0 0 28px rgba(118, 185, 0, 0.05);
+  font-family: var(--gpu-mono);
+  font-size: 12px;
+  line-height: 1.48;
+  color: #d9f99d;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.gpu-lab-smi-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.gpu-lab-smi-spark-card {
+  background: var(--gpu-surface);
+  border: 1px solid var(--gpu-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gpu-lab-smi-spark-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--gpu-mono);
+  font-size: 11.5px;
+}
+
+/* ---------- Tab 3: train.py Editor ---------- */
+.gpu-lab-editor-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 360px;
+  gap: 8px;
+}
+
+.gpu-lab-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--gpu-surface);
+  border: 1px solid var(--gpu-border);
+}
+
+.gpu-lab-editor-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--gpu-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gpu-text);
+}
+
+.gpu-lab-editor-dirty {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.gpu-lab-editor-feedback {
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: var(--gpu-mono);
+  border: 1px solid transparent;
+}
+
+.gpu-lab-editor-feedback[hidden] {
+  display: none;
+}
+
+.gpu-lab-editor-feedback.is-ok {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+
+.gpu-lab-editor-feedback.is-warn {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.gpu-lab-editor-box {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  border-radius: 8px;
+  border: 1px solid var(--gpu-border);
+  background: #080c14;
+  overflow: hidden;
+  font-family: var(--gpu-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.gpu-lab-editor-gutter {
+  width: 46px;
+  padding: 12px 8px 12px 4px;
+  background: #0d1320;
+  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  color: #475569;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+  white-space: pre;
+  flex-shrink: 0;
+}
+
+.gpu-lab-editor-textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  padding: 12px 14px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+
+/* ---------- Bottom Interactive GPU Shell Terminal ---------- */
+.gpu-lab-terminal-pane {
+  height: 235px;
+  min-height: 150px;
+  max-height: 440px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--gpu-border);
+  background: #070b12;
+  transition: height 0.18s ease;
+}
+
+.gpu-lab-terminal-pane.is-expanded {
+  height: 370px;
+}
+
+.gpu-lab-terminal-pane.is-collapsed {
+  height: 38px;
+  min-height: 38px;
+}
+
+.gpu-lab-terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 12px;
+  background: #101726;
+  border-bottom: 1px solid var(--gpu-border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.gpu-lab-term-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--gpu-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gpu-nv-bright);
+  white-space: nowrap;
+}
+
+.gpu-lab-term-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.gpu-lab-chip {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(11, 15, 23, 0.8);
+  color: #cbd5e1;
+  font-family: var(--gpu-mono);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+
+.gpu-lab-chip:hover {
+  border-color: var(--gpu-nv);
+  color: var(--gpu-nv-bright);
+  background: var(--gpu-nv-soft);
+}
+
+.gpu-lab-term-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.gpu-lab-term-mount {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gpu-lab-terminal-pane.is-collapsed .gpu-lab-term-mount {
+  display: none;
+}
+
+/* Ensure embedded shared terminal fills container cleanly */
+.gpu-lab-term-mount > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.gpu-lab-term-mount .term-root {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+.gpu-lab-term-mount .term-root:focus-within {
+  box-shadow: none;
+}
+
+.gpu-lab-empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--gpu-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1180px) {
+  .gpu-lab-main {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .gpu-lab-diag-grid,
+  .gpu-lab-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .gpu-lab-shell {
+    height: 100%;
+    overflow-y: auto;
+  }
+  .gpu-lab-main {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    flex: none;
+  }
+  .gpu-lab-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--gpu-border);
+    max-height: 460px;
+  }
+  .gpu-lab-stage {
+    overflow: visible;
+  }
+  .gpu-lab-terminal-pane {
+    height: 260px;
+  }
+}

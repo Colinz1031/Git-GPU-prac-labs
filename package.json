@@ -1,0 +1,16 @@
+{
+  "name": "integrated-lab-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "综合 Lab 练习站 — 零依赖本地 Git 实战 Lab 与 GPU 深度学习训练模拟器",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:py": "D:\\AI\\Miniforge3\\envs\\ryzen-ai-1.7.1\\python.exe -m pytest -v"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

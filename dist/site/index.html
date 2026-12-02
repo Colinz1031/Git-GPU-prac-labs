@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>综合 Lab 练习站 — Git 实战 &amp; GPU 训练模拟器</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f17'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='%233b82f6' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5M17 21h6' fill='none' stroke='%2306b6d4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/git-lab.css" />
+  <link rel="stylesheet" href="./styles/gpu-lab.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top IDE-Style Navigation Bar -->
+    <header class="app-topbar" role="banner">
+      <div class="topbar-left">
+        <button type="button" class="brand-btn" data-view="hub" title="返回总览 Hub (Alt+1)">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">综合 Lab 练习站</span>
+            <span class="brand-sub">LOCAL WORKBENCH</span>
+          </span>
+        </button>
+
+        <nav class="topbar-tabs" role="tablist" aria-label="实验模块导航">
+          <button
+            type="button"
+            class="nav-tab is-active"
+            role="tab"
+            id="nav-tab-hub"
+            data-view="hub"
+            aria-selected="true"
+            aria-controls="view-hub"
+          >
+            <svg class="nav-tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>总览 Hub</span>
+          </button>
+
+          <button
+            type="button"
+            class="nav-tab"
+            role="tab"
+            id="nav-tab-git"
+            data-view="git"
+            aria-selected="false"
+            aria-controls="view-git"
+          >
+            <svg class="nav-tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M6 9v6"></path>
+              <path d="M18 9a6 6 0 0 1-6 6H9"></path>
+            </svg>
+            <span>Git 实战 Lab</span>
+            <span class="nav-tab-badge" id="tab-git-count">0/10</span>
+          </button>
+
+          <button
+            type="button"
+            class="nav-tab"
+            role="tab"
+            id="nav-tab-gpu"
+            data-view="gpu"
+            aria-selected="false"
+            aria-controls="view-gpu"
+          >
+            <svg class="nav-tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+            </svg>
+            <span>GPU 训练模拟器</span>
+            <span class="nav-tab-badge" id="tab-gpu-count">0/5</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="progress-pill" id="topbar-progress-pill" title="已完成的实战关卡总进度（自动保存在本地浏览器）">
+          <span class="progress-pill-dot" aria-hidden="true"></span>
+          <span class="progress-pill-label">通关进度</span>
+          <span class="progress-pill-value" id="topbar-progress-text">0 / 15</span>
+          <span class="progress-pill-mini-track" aria-hidden="true">
+            <span class="progress-pill-mini-fill" id="topbar-progress-bar" style="width: 0%;"></span>
+          </span>
+        </div>
+
+        <div class="shortcut-hint" title="使用键盘快速切换工作区">
+          <kbd class="kbd">Alt+1/2/3</kbd>
+          <span class="shortcut-hint-text">快速切换</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Containers -->
+    <main class="app-main">
+      <!-- View 1: Overview Hub -->
+      <section id="view-hub" class="app-view" data-view-panel="hub" role="tabpanel" aria-labelledby="nav-tab-hub">
+        <div class="hub-container">
+          <!-- Hero Banner -->
+          <div class="hub-hero">
+            <div class="hub-hero-copy">
+              <div class="hub-hero-badges">
+                <span class="badge badge-cyan">零外部依赖</span>
+                <span class="badge badge-accent">本地原生 ESM</span>
+                <span class="badge badge-green">离线高仿真工程台</span>
+              </div>
+              <h1 class="hub-hero-title">综合 Lab 练习站</h1>
+              <p class="hub-hero-desc">
+                面向开发与算法工程师的沉浸式本地演练平台。在真实终端、实时提交图（Commit DAG）、显存账本与 GPU 集群遥测中，亲手排障并掌握 <strong>Git 进阶协作</strong> 与 <strong>PyTorch / CUDA 深度学习训练调优</strong>。
+              </p>
+            </div>
+
+            <div class="hub-hero-stats">
+              <div class="hub-stat-header">
+                <span class="hub-stat-label">总体实验完成度</span>
+                <span class="hub-stat-pct" id="hub-overall-pct">0%</span>
+              </div>
+              <div class="hub-stat-big">
+                <span id="hub-overall-count">0 / 15</span>
+                <span class="hub-stat-unit">核心关卡已通过</span>
+              </div>
+              <div class="progress-track progress-track-lg">
+                <div class="progress-fill progress-fill-accent" id="hub-overall-bar" style="width: 0%;"></div>
+              </div>
+              <div class="hub-stat-footnote">
+                进度自动持久化至本地 <code>localStorage</code>，随时刷新不丢失。
+              </div>
+            </div>
+          </div>
+
+          <!-- Two Main Lab Entrance Cards -->
+          <div class="hub-labs-grid">
+            <!-- Git Lab Card -->
+            <article class="hub-lab-card hub-lab-card--git" data-lab-card="git">
+              <div class="hub-card-top">
+                <div class="hub-card-icon hub-card-icon--git" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <circle cx="18" cy="6" r="3"></circle>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <path d="M6 9v6"></path>
+                    <path d="M18 9a6 6 0 0 1-6 6H9"></path>
+                  </svg>
+                </div>
+                <div class="hub-card-meta">
+                  <span class="badge badge-purple">版本控制与协作</span>
+                  <span class="hub-card-hotkey"><kbd class="kbd">Alt+2</kbd></span>
+                </div>
+              </div>
+
+              <div class="hub-card-body">
+                <h2 class="hub-card-title">Git 实战 Lab</h2>
+                <p class="hub-card-desc">
+                  高度还原 VS Code Source Control + GitGraph + Zsh 终端。包含真实三区流转、三方合并冲突解决器、Rebase 变基、Cherry-Pick、Reflog 时光机救援与远端 <code>origin</code> 协作同步。
+                </p>
+
+                <!-- Mini Realistic Visual Preview -->
+                <div class="hub-preview-box hub-preview-git" aria-hidden="true">
+                  <div class="hub-preview-line">
+                    <span class="preview-prompt">user@git-lab (main) $</span>
+                    <span class="preview-cmd">git merge feature/auth --no-ff</span>
+                  </div>
+                  <div class="hub-preview-dag">
+                    <span class="dag-node dag-main"></span>
+                    <span class="dag-line"></span>
+                    <span class="dag-node dag-feat"></span>
+                    <span class="dag-line"></span>
+                    <span class="dag-node dag-head"></span>
+                    <span class="dag-pill dag-pill-head">HEAD → main</span>
+                    <span class="dag-pill dag-pill-remote">origin/main</span>
+                  </div>
+                </div>
+
+                <ul class="hub-feature-list">
+                  <li>10 个循序渐进实战关卡 + 全命令开放自由沙盒</li>
+                  <li>实时交互式 SVG Commit DAG 与点击查看 Unified Diff</li>
+                  <li>可视化冲突解决器（Ours / Theirs / Both）与在线代码编辑</li>
+                  <li>完整模拟远端仓库：<code>fetch</code> / <code>pull --rebase</code> / <code>push</code></li>
+                </ul>
+              </div>
+
+              <div class="hub-card-footer">
+                <div class="hub-progress-block">
+                  <div class="hub-progress-row">
+                    <span class="hub-progress-label">任务完成进度</span>
+                    <span class="hub-progress-nums">
+                      <strong id="hub-git-count">0 / 10</strong>
+                      <span class="muted" id="hub-git-pct">(0%)</span>
+                    </span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill progress-fill-purple" id="hub-git-bar" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary hub-launch-btn" data-launch="git">
+                  <span id="hub-git-cta">进入 Git 实战 Lab</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- GPU Lab Card -->
+            <article class="hub-lab-card hub-lab-card--gpu" data-lab-card="gpu">
+              <div class="hub-card-top">
+                <div class="hub-card-icon hub-card-icon--gpu" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                  </svg>
+                </div>
+                <div class="hub-card-meta">
+                  <span class="badge badge-green">AI 基础设施与训练排障</span>
+                  <span class="hub-card-hotkey"><kbd class="kbd">Alt+3</kbd></span>
+                </div>
+              </div>
+
+              <div class="hub-card-body">
+                <h2 class="hub-card-title">GPU 训练模拟器</h2>
+                <p class="hub-card-desc">
+                  高仿真深度学习集群训练工作台，融合 <code>nvidia-smi</code>、TensorBoard 监控曲线、PyTorch Profiler、可编辑 <code>train.py</code> 与实时 <code>tqdm</code> 终端，亲手攻克真实训练故障。
+                </p>
+
+                <!-- Mini Realistic Visual Preview -->
+                <div class="hub-preview-box hub-preview-gpu" aria-hidden="true">
+                  <div class="hub-preview-line">
+                    <span class="preview-gpu-tag">RTX 4090 / A100 / H100</span>
+                    <span class="preview-gpu-stat">VRAM 18.4 / 24.0 GB</span>
+                    <span class="preview-gpu-ok">GPU-Util 94%</span>
+                  </div>
+                  <div class="hub-preview-vram-bar">
+                    <span style="width: 8%; background: var(--text-muted);" title="CUDA Context"></span>
+                    <span style="width: 34%; background: var(--accent);" title="Weights"></span>
+                    <span style="width: 14%; background: var(--purple);" title="Gradients"></span>
+                    <span style="width: 24%; background: var(--amber);" title="Optimizer"></span>
+                    <span style="width: 20%; background: var(--cyan);" title="Activations"></span>
+                  </div>
+                </div>
+
+                <ul class="hub-feature-list">
+                  <li>5 个真实排障场景：CUDA OOM、FP16 NaN、DataLoader 瓶颈、过拟合、多卡 DDP</li>
+                  <li>物理建模显存账本：支持 BF16、LoRA、Grad Checkpointing、ZeRO 0-3</li>
+                  <li>实时 Loss / Acc / PPL / LR / GradNorm 曲线与 Step Profiler 耗时剖析</li>
+                  <li>支持直接编辑 <code>train.py</code> 或执行 <code>torchrun</code> / <code>nvidia-smi</code></li>
+                </ul>
+              </div>
+
+              <div class="hub-card-footer">
+                <div class="hub-progress-block">
+                  <div class="hub-progress-row">
+                    <span class="hub-progress-label">排障完成进度</span>
+                    <span class="hub-progress-nums">
+                      <strong id="hub-gpu-count">0 / 5</strong>
+                      <span class="muted" id="hub-gpu-pct">(0%)</span>
+                    </span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill progress-fill-green" id="hub-gpu-bar" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-success hub-launch-btn" data-launch="gpu">
+                  <span id="hub-gpu-cta">进入 GPU 训练模拟器</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Compact Workbench Tips Footer -->
+          <div class="hub-tips-strip">
+            <div class="hub-tip-item">
+              <span class="hub-tip-title">交互式终端快捷键</span>
+              <span class="hub-tip-body">
+                <kbd class="kbd">Tab</kbd> 智能补全 · <kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> 历史命令 · <kbd class="kbd">Ctrl+C</kbd> 中断任务 · <kbd class="kbd">Ctrl+L</kbd> 清屏
+              </span>
+            </div>
+            <div class="hub-tip-item">
+              <span class="hub-tip-title">随时切换视图</span>
+              <span class="hub-tip-body">
+                已打开的实验现场会在切换标签时保持运行状态，可随时按 <kbd class="kbd">Alt+1/2/3</kbd> 在总览与双实验间无缝跳转。
+              </span>
+            </div>
+            <div class="hub-tip-actions">
+              <button type="button" class="btn btn-ghost btn-xs" id="hub-reset-progress-btn" title="清除本地保存的关卡完成记录">
+                重置进度记录
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Git Interactive Lab (Lazy Mounted) -->
+      <section id="view-git" class="app-view app-view-lab" data-view-panel="git" role="tabpanel" aria-labelledby="nav-tab-git" hidden></section>
+
+      <!-- View 3: GPU Training Simulator Lab (Lazy Mounted) -->
+      <section id="view-gpu" class="app-view app-view-lab" data-view-panel="gpu" role="tabpanel" aria-labelledby="nav-tab-gpu" hidden></section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
